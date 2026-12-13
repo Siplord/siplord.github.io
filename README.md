@@ -1,4 +1,4 @@
-# fed monster (GitHub Pages)
+# fed monster (github pages version)
 
 Static version of the fed monster music player, served at https://siplord.github.io
 
