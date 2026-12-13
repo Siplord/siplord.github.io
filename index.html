@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fed monster</title>
+    <meta name="description" content="listen to high quality freestyle and original tracks on fed monster stream my music instantly, no sign-up required">
+    <meta name="keywords" content="Fed Monster,autotune rap,Melbourne rapper,Australian rap,freestyle rapper,Melbourne hip hop,autotune hip hop,freestyles,stream rap no sign in" />
+
+    <!-- Security meta tags -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+
+    <!-- Favicon (explicit file to avoid /favicon.ico 404) -->
+    <link rel="icon" href="/assets/icons/favicon.ico">
+    <link rel="icon" href='data:image/svg+xml,<svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🎵</text></svg>'>
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="assets/css/styles.min.css" as="style">
+    <link rel="preload" href="assets/js/main.js" as="script">
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="assets/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.min.css">
+
+    <!-- PWA Meta Tags - App Experience -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="fed monster">
+    <meta name="theme-color" content="#000000">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- iOS Splash Screen -->
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+
+    <!-- DNS prefetch for better performance -->
+    
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-music" aria-hidden="true"></i> fed monster <i class="fas fa-music" aria-hidden="true"></i></h1>
+            <p><i>mostly freestyles i made up, sometimes delete</i></p>
+        </div>
+
+        <div class="player">
+            <div class="current-song">
+                <div class="song-title" id="currentTitle" aria-live="polite">select a song to play</div>
+                <div class="song-info" id="currentInfo" aria-live="polite">no song loaded</div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <div class="time-info">
+                    <span id="currentTime" aria-label="Current time">0:00</span>
+                    <span id="totalTime" aria-label="Total time">0:00</span>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="control-btn" id="prevBtn" aria-label="Previous song" type="button">
+                    <i class="fas fa-step-backward" aria-hidden="true"></i>
+                </button>
+                <button class="control-btn play-pause" id="playPauseBtn" aria-label="Play/Pause" type="button">
+                    <i class="fas fa-play" aria-hidden="true"></i>
+                </button>
+                <button class="control-btn" id="nextBtn" aria-label="Next song" type="button">
+                    <i class="fas fa-step-forward" aria-hidden="true"></i>
+                </button>
+                <button class="control-btn" id="repeatBtn" title="Repeat Mode" aria-label="Toggle repeat mode" type="button">
+                    <i class="fas fa-redo" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="volume-container">
+                <label for="volumeSlider">
+                    <i class="fas fa-volume-high" aria-hidden="true"></i>
+                </label>
+                <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="100" aria-label="Volume control">
+                <span id="volumeValue" aria-live="polite">100%</span>
+            </div>
+        </div>
+
+        <div class="playlist">
+            <h2>favorite songs</h2>
+            <ul class="song-list" id="recentSongList" role="list" aria-label="Favorite songs">
+                <li class="loading" role="status" aria-live="polite">loading favorite music...</li>
+            </ul>
+        </div>
+
+        <div class="playlist main-songs-section">
+            <div class="search-header">
+                <h2><i class="fas fa-music" aria-hidden="true"></i> songs <i class="fas fa-music" aria-hidden="true"></i></h2>
+                <br>
+                <div class="search-input-container">
+                    <input type="text" class="search-input" id="searchInput" placeholder="search songs..." autocomplete="off" spellcheck="false">
+                    <span class="search-icon" aria-hidden="true"><i class="fas fa-search"></i></span>
+                </div>
+                <div class="search-results-info" id="searchInfo" aria-live="polite"></div>
+            </div>
+            <ul class="song-list" id="songList" role="list" aria-label="All songs">
+                <li class="loading" role="status" aria-live="polite">loading music...</li>
+            </ul>
+        </div>
+    </div>
+
+    <audio id="audioPlayer" preload="none" aria-hidden="true"></audio>
+
+    <!-- Load JavaScript at the end for better performance -->
+    <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/serviceworker.js" defer></script>
+
+</body>
+</html>
