@@ -1,5 +1,13 @@
 [
     {
+        "name":  "Bad Quality",
+        "path":  "Bad Quality.mp3",
+        "extension":  "mp3",
+        "size":  "5.8 MB",
+        "duration":  "2:30",
+        "modified":  1797206073
+    },
+    {
         "name":  "Called Lacing",
         "path":  "Called Lacing.mp3",
         "extension":  "mp3",
