@@ -158,5 +158,5 @@ Then open <http://localhost:8000>.
 ---
 
 <div align="center">
-<sub>Made in Melbourne 🇦🇺 · All music © fed monster</sub>
+<sub>thanks and goodluck!</sub>
 </div>
