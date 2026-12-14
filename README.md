@@ -12,6 +12,10 @@
 [![Last commit](https://img.shields.io/github/last-commit/Siplord/siplord.github.io)](https://github.com/Siplord/siplord.github.io/commits/main)
 ![No build step](https://img.shields.io/badge/build-none%20needed-brightgreen)
 
+<br>
+
+<a href="https://siplord.github.io"><img src="assets/screenshot.png" alt="Screenshot of the fed monster music player" width="800"></a>
+
 </div>
 
 ---
@@ -52,6 +56,20 @@ flowchart LR
 2. [`update-songs.ps1`](update-songs.ps1) scans that folder and writes [`songs.json`](songs.json) with each track's name, size and duration.
 3. When the page loads, [`assets/js/main.js`](assets/js/main.js) fetches `songs.json` and `favorites.json` and builds the playlist.
 4. Pushing to `main` publishes the site automatically.
+
+### Why is there a `songs.json` at all?
+
+You might expect the player to just read whatever is in the `music/` folder. It can't, because **GitHub Pages won't list a folder's contents**. It only serves a file when the browser asks for it by its exact name. Visiting `siplord.github.io/music/` gives a 404, not a list of songs.
+
+So the player needs to be told which files exist. That's the job of `songs.json`: it's the track list the player reads when the page loads. **If a song isn't in `songs.json`, it won't appear on the site**, even if the mp3 has been uploaded.
+
+[`update-songs.ps1`](update-songs.ps1) builds that list for you. It runs on your own computer and:
+
+1. Scans `music/` for audio files.
+2. Reads each file's duration using Windows (that's why it's a PowerShell script), along with its size and date.
+3. Writes the results to `songs.json`.
+
+You then commit `songs.json` together with the new song.
 
 ## Adding a song
 
@@ -118,6 +136,7 @@ Then open <http://localhost:8000>.
 │   ├── json/
 │   │   └── favorites.json
 │   ├── icons/            # Favicon and app icons
+│   ├── screenshot.png    # Screenshot used in this README
 │   └── webfonts/
 ├── sw.js                 # Service worker (offline caching)
 ├── manifest.json         # PWA settings (name, icons, colours)
