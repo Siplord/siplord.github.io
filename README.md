@@ -4,7 +4,7 @@
 
 # fed monster
 
-**Mostly freestyles I made up. Stream them instantly, with no sign-up and no ads.**
+**A lightweight music player website for streaming fed monster's tracks, hosted on GitHub Pages.**
 
 [![Listen now](https://img.shields.io/badge/listen-siplord.github.io-000000?style=for-the-badge&logo=github)](https://siplord.github.io)
 
